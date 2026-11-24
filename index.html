@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EstateVault B2B2C — White-Label Funeral Home Estate Portal Sandbox</title>
+  <style>
+    :root { --bg: #090d16; --card: #111827; --border: #1f2937; --text: #f3f4f6; --muted: #9ca3af; --accent: #10b981; --blue: #3b82f6; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 2rem 1rem; line-height: 1.5; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .badge { display: inline-block; padding: 4px 10px; border: 1px solid var(--accent); color: var(--accent); font-size: 12px; border-radius: 999px; margin-bottom: 12px; }
+    h1 { font-size: 1.9rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+    p.sub { color: var(--muted); margin: 0 0 28px; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    label { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    label span { color: var(--text); font-weight: 700; }
+    input[type=range], select { width: 100%; margin-bottom: 20px; accent-color: var(--blue); }
+    select { background: #030712; color: var(--text); border: 1px solid var(--border); padding: 8px; border-radius: 8px; }
+    .metric-label { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
+    .metric-val { font-size: 2.2rem; font-weight: 800; color: var(--accent); margin: 4px 0 14px; }
+    .row { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 8px 0; border-top: 1px solid var(--border); }
+    .btn { display: block; width: 100%; text-align: center; padding: 12px; background: var(--accent); color: #052e16; font-weight: 800; text-decoration: none; border-radius: 10px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">APUMIA AI FUND • KIT #11 LIVE SANDBOX • B2B2C ESTATE PORTAL</div>
+    <h1>EstateVault — White-Label Estate Navigation Portal</h1>
+    <p class="sub">B2B2C SaaS simulator for US Funeral Homes ($149/mo base + $49/active family estate case).</p>
+
+    <div class="grid">
+      <div class="card">
+        <label>Partner Funeral Homes <span id="homesVal">15 Homes</span></label>
+        <input type="range" id="homes" min="1" max="50" value="15" oninput="calc()" />
+
+        <label>Active Family Cases / Home <span id="casesVal">6 Cases</span></label>
+        <input type="range" id="cases" min="1" max="20" value="6" oninput="calc()" />
+
+        <label>Jurisdiction Probate Rules</label>
+        <select id="state" onchange="calc()">
+          <option value="90">Florida (FL — 90-Day Creditor Notice)</option>
+          <option value="120" selected>Texas / California (TX/CA — 120-Day Notice)</option>
+          <option value="210">New York (NY — 210-Day Creditor Notice)</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <div class="metric-label">Projected Monthly Recurring Revenue (MRR)</div>
+        <div class="metric-val" id="mrrVal">$6,645.00</div>
+
+        <div class="row"><span>Total Active Family Portals</span><strong id="totalCasesVal">90 families</strong></div>
+        <div class="row"><span>Admin Chaos Saved (570 hrs/case)</span><strong id="hoursVal">51,300 hrs</strong></div>
+        <div class="row"><span>Creditor Notice Window</span><strong id="noticeVal">120 days</strong></div>
+        <div class="row"><span>Heir Document Vault ACL</span><strong style="color:var(--accent)">READ-ONLY ENFORCED</strong></div>
+
+        <a class="btn" href="https://github.com" target="_blank">Inspect Architecture & SBOM ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calc() {
+      const homes = parseInt(document.getElementById("homes").value, 10);
+      const casesPerHome = parseInt(document.getElementById("cases").value, 10);
+      const noticeDays = document.getElementById("state").value;
+
+      document.getElementById("homesVal").textContent = homes + (homes === 1 ? " Home" : " Homes");
+      document.getElementById("casesVal").textContent = casesPerHome + " Cases";
+
+      const totalCases = homes * casesPerHome;
+      const mrrCents = (homes * 14900) + (totalCases * 4900);
+      const hoursSaved = totalCases * 570;
+
+      document.getElementById("totalCasesVal").textContent = totalCases + " families";
+      document.getElementById("mrrVal").textContent = "$" + (mrrCents / 100).toLocaleString("en-US", { minimumFractionDigits: 2 });
+      document.getElementById("hoursVal").textContent = hoursSaved.toLocaleString("en-US") + " hrs";
+      document.getElementById("noticeVal").textContent = noticeDays + " days";
+    }
+    calc();
+  </script>
+</body>
+</html>

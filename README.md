@@ -1,0 +1,18 @@
+---
+project: estate-portal
+category: Vertical B2B2C SaaS & Probate Navigation Portal
+verified: true
+_synthetic: false
+preservation: 100.0%
+---
+
+# EstateVault B2B2C — White-Label Estate Administration Portal for US Funeral Homes
+
+**EstateVault B2B2C** is a turnkey vertical SaaS & Go-To-Market kit built for **US Funeral Homes & Estate Attorneys** ($149/month per funeral home + $49 per active family estate case).
+
+## Core Architecture (Zero-Float Financial & Deadline Precision)
+* **`app/probate_engine.py`**: Deterministic state-specific probate deadline calculator & 28-digit `Decimal` B2B2C billing engine (eliminates float drift on per-case metering).
+* **`app/main.py`**: Role-based Document Vault ACL (`executor_admin`, `attorney_cpa`, `heir_read_only`) & white-label funeral home tenant provisioning.
+* **`db/schema.sql`**: PostgreSQL / Supabase multi-tenant schema with strict audit logging.
+* **`docs/`**: Funeral Home B2B2C Sales Playbook & Non-Legal-Advice Disclaimer / Data Processing Agreement.
+* **`tests/`**: Pytest deterministic verification suite.
