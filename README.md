@@ -16,3 +16,6 @@ preservation: 100.0%
 * **`db/schema.sql`**: PostgreSQL / Supabase multi-tenant schema with strict audit logging.
 * **`docs/`**: Funeral Home B2B2C Sales Playbook & Non-Legal-Advice Disclaimer / Data Processing Agreement.
 * **`tests/`**: Pytest deterministic verification suite.
+
+## Commercial Source Code & Private Repo Access ($199)
+Instant read-only GitHub repository provisioning via Stripe, Apple Pay, or PayPal: **[Buy EstateVault B2B2C Commercial Kit ($199) ↗](https://app.lava.top/products/6fe9bd61-ac11-418a-9636-a3a9896e0d63)**
