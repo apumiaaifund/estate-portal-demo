@@ -1,3 +1,5 @@
+[![M8ven Score](https://m8ven.ai/badge/mcp/apumiaaifund/estate-portal-demo)](https://m8ven.ai/mcp/apumiaaifund/estate-portal-demo?s=readme)
+
 ---
 project: estate-portal
 category: Vertical B2B2C SaaS & Probate Navigation Portal
